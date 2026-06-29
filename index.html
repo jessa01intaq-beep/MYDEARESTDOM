@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>
+A LETTER FOR MY DEAREST DOM
+</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:
+    'Trebuchet MS',
+    sans-serif;
+}
+
+body{
+
+    background:
+    linear-gradient(
+        180deg,
+        #8b5cf6,
+        #b794f4,
+        #ede9fe
+    );
+
+    min-height:100vh;
+    overflow:hidden;
+}
+
+/* SCREENS */
+
+.screen{
+
+    position:absolute;
+    width:100%;
+    height:100%;
+
+    display:none;
+
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+
+    text-align:center;
+    padding:30px;
+}
+
+.screen.active{
+    display:flex;
+}
+
+/* FLOATING STICKERS */
+
+.float{
+
+    position:absolute;
+    animation:
+    float
+    12s
+    linear
+    infinite;
+
+    opacity:.85;
+}
+
+@keyframes float{
+
+    from{
+        transform:
+        translateY(
+            110vh
+        );
+    }
+
+    to{
+        transform:
+        translateY(
+            -120vh
+        );
+    }
+}
+
+/* TITLE */
+
+.title{
+
+    color:white;
+
+    font-size:
+    clamp(
+        2rem,
+        5vw,
+        3.5rem
+    );
+
+    margin-bottom:40px;
+
+    text-shadow:
+    0 8px 20px
+    rgba(
+        0,
+        0,
+        0,
+        .25
+    );
+}
+
+/* CHARACTERS */
+
+.characters{
+
+    display:flex;
+    gap:40px;
+
+    margin-bottom:40px;
+}
+
+.sticker{
+
+    font-size:90px;
+
+    animation:
+    bounce
+    2s
+    infinite;
+}
+
+.sticker:nth-child(2){
+
+    animation-delay:
+    .5s;
+}
+
+@keyframes bounce{
+
+    0%,
+    100%{
+
+        transform:
+        translateY(0);
+    }
+
+    50%{
+
+        transform:
+        translateY(
+            -15px
+        );
+    }
+}
+
+/* PAPER */
+
+.paper{
+
+    background:
+    rgba(
+        255,
+        255,
+        255,
+        .96
+    );
+
+    width:430px;
+    max-width:90%;
+
+    padding:35px;
+
+    border-radius:35px;
+
+    box-shadow:
+    0 20px 40px
+    rgba(
+        0,
+        0,
+        0,
+        .18
+    );
+
+    color:#7c3aed;
+
+    line-height:1.9;
+
+    font-size:1.2rem;
+}
+
+/* BUTTONS */
+
+button{
+
+    margin-top:35px;
+
+    padding:
+    16px
+    35px;
+
+    border:none;
+
+    border-radius:
+    50px;
+
+    background:
+    #7c3aed;
+
+    color:white;
+
+    font-size:1rem;
+
+    cursor:pointer;
+
+    transition:
+    .3s;
+}
+
+button:hover{
+
+    transform:
+    scale(
+        1.06
+    );
+}
+
+/* BOUQUET */
+
+.bouquet{
+
+    font-size:130px;
+    margin-bottom:20px;
+
+    animation:
+    sway
+    3s
+    ease-in-out
+    infinite;
+}
+
+@keyframes sway{
+
+    0%,
+    100%{
+        transform:
+        rotate(
+            -3deg
+        );
+    }
+
+    50%{
+        transform:
+        rotate(
+            3deg
+        );
+    }
+}
+
+/* JAR */
+
+.jar{
+
+    font-size:110px;
+
+    cursor:pointer;
+
+    transition:
+    .4s;
+}
+
+.jar:hover{
+
+    transform:
+    scale(
+        1.12
+    );
+}
+
+.typeText{
+
+    margin-top:25px;
+
+    color:white;
+
+    font-size:1.2rem;
+}
+
+/* ENVELOPE */
+
+.envelope{
+
+    width:250px;
+    height:170px;
+
+    background:
+    linear-gradient(
+        180deg,
+        #ffffff,
+        #f6f0ff
+    );
+
+    border-radius:
+    20px;
+
+    box-shadow:
+    0 20px 40px
+    rgba(
+        0,
+        0,
+        0,
+        .2
+    );
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    font-size:80px;
+
+    cursor:pointer;
+
+    animation:
+    pulse
+    2s
+    infinite;
+}
+
+@keyframes pulse{
+
+    0%,
+    100%{
+
+        transform:
+        scale(1);
+    }
+
+    50%{
+
+        transform:
+        scale(
+            1.05
+        );
+    }
+}
+
+/* SCRAPBOOK LETTER */
+
+.modal{
+
+    position:fixed;
+    inset:0;
+
+    background:
+    rgba(
+        0,
+        0,
+        0,
+        .5
+    );
+
+    display:none;
+
+    justify-content:center;
+    align-items:center;
+
+    padding:20px;
+}
+
+.note{
+
+    background:
+    #fffafc;
+
+    width:600px;
+    max-width:95%;
+
+    border-radius:
+    35px;
+
+    padding:40px;
+
+    box-shadow:
+    0 20px 40px
+    rgba(
+        0,
+        0,
+        0,
+        .25
+    );
+}
+
+.note h2{
+
+    color:
+    #7c3aed;
+
+    margin-bottom:
+    20px;
+}
+
+.note p{
+
+    line-height:
+    2;
+
+    color:
+    #555;
+
+    white-space:
+    pre-line;
+}
+
+.noteStickers{
+
+    font-size:
+    35px;
+
+    margin-bottom:
+    20px;
+}
+
+/* ENDING */
+
+.sign{
+
+    background:
+    rgba(
+        255,
+        255,
+        255,
+        .95
+    );
+
+    padding:
+    40px;
+
+    border-radius:
+    35px;
+
+    color:
+    #7c3aed;
+
+    line-height:
+    2;
+
+    width:
+    500px;
+
+    max-width:
+    95%;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- SCENE 1 -->
+
+<div
+id="welcome"
+class="screen active">
+
+<h1 class="title">
+A LETTER FOR MY DEAREST DOM
+</h1>
+
+<div class="characters">
+
+<div class="sticker">
+🧸
+</div>
+
+<div class="sticker">
+🐰
+</div>
+
+</div>
+
+<div class="paper">
+
+💌<br><br>
+
+Someone wants to give
+this to you,
+Miss Dom.
+
+</div>
+
+<button
+onclick="showGift()">
+
+Open It 💜
+
+</button>
+
+</div>
+
+<!-- SCENE 2 -->
+
+<div
+id="gift"
+class="screen">
+
+<div class="bouquet">
+
+💐
+
+</div>
+
+<div
+class="jar"
+onclick="showEnvelope()">
+
+🫙💌💌💌
+
+</div>
+
+<div class="typeText">
+
+Tap the jar to see
+what's inside ✨
+
+</div>
+
+</div>
+<!-- SCENE 3 -->
+
+<div
+id="lettersScreen"
+class="screen">
+
+<div
+class="envelope"
+onclick="openLetter()">
+
+💌
+
+</div>
+
+<p
+style="
+margin-top:30px;
+color:white;
+font-size:1.2rem;
+">
+
+Click the envelope 💜
+
+</p>
+
+</div>
+
+<!-- SCRAPBOOK LETTER -->
+
+<div
+id="modal"
+class="modal">
+
+<div class="note">
+
+<div class="noteStickers">
+🎀 🌸 🧸 ✨ 🦋 ⭐
+</div>
+
+<h2>
+💌 A Letter For Dom 💌
+</h2>
+
+<p id="message">
+
+</p>
+
+<button
+onclick="nextLetter()">
+
+Next Letter 💜
+
+</button>
+
+</div>
+
+</div>
+
+<!-- SECRET ENDING -->
+
+<div
+id="ending"
+class="screen">
+
+<div class="characters">
+
+<div class="sticker">
+🧸
+</div>
+
+<div class="sticker">
+🐰
+</div>
+
+</div>
+
+<div class="sign">
+
+💜<br><br>
+
+Thank you for opening
+every little piece
+of my heart, Dom.
+
+<br><br>
+
+I hope every letter
+reminds you how much
+you are appreciated,
+admired,
+and genuinely loved.
+
+<br><br>
+
+Love,<br>
+Your future Wife 💜
+
+</div>
+
+<button
+onclick="location.reload()">
+
+Keep These Letters Forever 💕
+
+</button>
+
+</div>
+<script>
+
+    /* FLOATING STICKERS */
+    
+    const icons = [
+        "💜",
+        "🌸",
+        "✨",
+        "⭐",
+        "🦋",
+        "🎀"
+    ];
+    
+    for(let i = 0; i < 35; i++){
+    
+        const item =
+        document.createElement("div");
+    
+        item.className =
+        "float";
+    
+        item.innerHTML =
+        icons[
+            Math.floor(
+                Math.random() *
+                icons.length
+            )
+        ];
+    
+        item.style.left =
+        Math.random() *
+        100 +
+        "vw";
+    
+        item.style.fontSize =
+        (
+            Math.random() *
+            20 +
+            20
+        ) +
+        "px";
+    
+        item.style.animationDuration =
+        (
+            Math.random() *
+            6 +
+            6
+        ) +
+        "s";
+    
+        document.body
+        .appendChild(item);
+    }
+    
+    /* LOVE LETTERS */
+    
+    const messages = [
+    
+    `Hi, my dearest Dom.
+    
+    I never expected that someone could make my heart feel this soft.
+    
+    You came into my life so naturally that I did not even realize I was slowly caring for you more than I intended.
+    
+    And somehow, here I am, writing pieces of my heart for you.
+    
+    Love,
+    Your future Wife 💜`,
+    
+    `There is something about you that feels like home.
+    
+    You are comfort in the middle of chaos, warmth on difficult days, and a smile I find myself looking for.
+    
+    If I could stay in a moment forever, I think I would choose the ones spent with you.
+    
+    Love,
+    Your future Wife 💜`,
+    
+    `Sometimes I wonder if you know how happy your existence makes me.
+    
+    The smallest conversations with you can make an ordinary day feel beautiful.
+    
+    You have become one of my favorite parts of life.
+    
+    Love,
+    Your future Wife 💜`,
+    
+    `I do not know what tomorrow holds.
+    
+    I do not know where life will take us.
+    
+    But I know this:
+    
+    Meeting you has been one of the most wonderful things my heart has ever experienced.
+    
+    Love,
+    Your future Wife 💜`,
+    
+    `Thank you for existing.
+    
+    Thank you for being kind.
+    
+    Thank you for being yourself.
+    
+    You may not realize it, but you have given my heart reasons to smile in ways I never expected.
+    
+    Love,
+    Your future Wife 💜`,
+    
+    `If there is one thing I hope you remember after reading these letters, it is this:
+    
+    You are deeply appreciated.
+    You are genuinely admired.
+    And you are loved more than you know.
+    
+    No matter where life leads us, a part of my heart will always be grateful that I met you.
+    
+    Love,
+    Your future Wife 💜`
+    
+    ];
+    
+    let currentLetter = 0;
+    
+    /* PAGE TRANSITIONS */
+    
+    function showGift(){
+    
+        document
+        .getElementById(
+            "welcome"
+        )
+        .classList
+        .remove(
+            "active"
+        );
+    
+        document
+        .getElementById(
+            "gift"
+        )
+        .classList
+        .add(
+            "active"
+        );
+    
+        /*
+        MUSIC SETUP
+    
+        Create:
+    
+        your-universe.mp3
+    
+        inside your folder.
+    
+        Then remove the comments below.
+    
+        music.play();
+        */
+    }
+    
+    function showEnvelope(){
+    
+        document
+        .getElementById(
+            "gift"
+        )
+        .classList
+        .remove(
+            "active"
+        );
+    
+        document
+        .getElementById(
+            "lettersScreen"
+        )
+        .classList
+        .add(
+            "active"
+        );
+    }
+    
+    /* OPEN LETTER */
+    
+    function openLetter(){
+    
+        document
+        .getElementById(
+            "message"
+        )
+        .innerText =
+        messages[
+            currentLetter
+        ];
+    
+        document
+        .getElementById(
+            "modal"
+        )
+        .style
+        .display =
+        "flex";
+    }
+    
+    /* NEXT LETTER */
+    
+    function nextLetter(){
+    
+        document
+        .getElementById(
+            "modal"
+        )
+        .style
+        .display =
+        "none";
+    
+        currentLetter++;
+    
+        if(
+            currentLetter >=
+            messages.length
+        ){
+    
+            document
+            .getElementById(
+                "lettersScreen"
+            )
+            .classList
+            .remove(
+                "active"
+            );
+    
+            document
+            .getElementById(
+                "ending"
+            )
+            .classList
+            .add(
+                "active"
+            );
+    
+        }
+    
+    }
+    
+    </script>
+    
+    </body>
+    </html>
